@@ -177,7 +177,7 @@ const CATEGORIAS = [
   { id: 'evaluar',    ic: '📝', verbo: 'Evaluar',    titulo: 'Evaluar el aprendizaje',     para: 'Medir y retroalimentar', intencion: 'Diseñar evaluaciones justas y variadas, calificar con menos esfuerzo y dar seguimiento a cada estudiante.' },
   { id: 'ensenar',    ic: '🧑‍🏫', verbo: 'Enseñar', titulo: 'Enseñar y explicar',         para: 'Hacer visible lo abstracto', intencion: 'Apoyar la explicación en clase con visualizaciones interactivas y dinámicas para el aula.' },
   { id: 'practicar',  ic: '🎮', verbo: 'Practicar',  titulo: 'Practicar jugando',          para: 'Aprender con retos y juegos', intencion: 'Ejercitar el cálculo y los conceptos con juegos, retos de agilidad y material manipulable digital.' },
-  { id: 'crear',      ic: '🎬', verbo: 'Crear',      titulo: 'Crear contenido',            para: 'Producir material propio', intencion: 'Producir videos, imágenes y recursos de calidad con menos tiempo de preparación.' },
+  { id: 'crear',      ic: '🎬', verbo: 'Crear',      titulo: 'Crear contenido',            para: 'Producir material propio', intencion: 'Producir videos, animaciones, imágenes y recursos de calidad con menos tiempo de preparación.' },
   { id: 'documentos', ic: '📄', verbo: 'Gestionar',  titulo: 'Gestionar documentos',       para: 'Resolver trámites rápido', intencion: 'Resolver tareas cotidianas con archivos sin pagar suscripciones ni subir documentos a internet.' },
   { id: 'planear',    ic: '🗓', verbo: 'Planear',    titulo: 'Planear y organizar',        para: 'Ordenar el semestre', intencion: 'Organizar el curso y los recursos para no empezar de cero cada semestre.' }
 ];
@@ -234,6 +234,13 @@ const HERRAMIENTAS = [
     que: 'Editor de imágenes para Windows con IA local: quitar fondos, texto y logos con volumen 3D, luz 3D en fotos y fotos con movimiento 3D.',
     usos: ['Miniaturas y portadas para videos', 'Recortar personas u objetos sin fondo', 'Material visual para clases y redes'],
     etiquetas: ['imagen', 'foto', 'quitar fondo', 'IA', 'capas', 'texto 3D', 'relieve', 'luz 3D', 'paralaje', 'PNG', 'JPG', 'WEBP', 'PDF', 'escritorio']
+  },
+  {
+    cat: 'crear', ic: '🤸', nombre: 'HE Animate', estado: 'disponible', publico: ['docentes'], escritorio: true,
+    ayuda: 'https://github.com/hectorescamillamath/heanimate#readme',
+    que: 'Animación de personajes por piezas para Windows: despiece de ilustraciones, fotogramas clave, poses, movimientos automáticos que reaccionan a la voz y cámara.',
+    usos: ['Animar a tu personaje o avatar para las videoclases', 'Explicaciones animadas con objetos y textos', 'Exportar con fondo transparente o verde para HE Video y Manim'],
+    etiquetas: ['animación', 'personaje', 'avatar', 'marioneta', 'despiece', 'fotogramas clave', 'poses', 'voz', 'cámara', 'transparencia', 'GIF', 'MP4', 'escritorio']
   },
   {
     cat: 'crear', ic: '🎙', nombre: 'Libretos', estado: 'disponible', publico: ['docentes'],
@@ -333,7 +340,8 @@ const HERRAMIENTAS = [
    [nombre del repositorio, descripción, fecha de última actualización, enlace]
    enlace: true = tiene sitio web · 'manual' = el repositorio es el manual de una app de escritorio */
 const REPOS = [
-  ['indice', 'Este portal de herramientas', '2026-12-10', true],
+  ['indice', 'Este portal de herramientas', '2026-12-11', true],
+  ['heanimate', 'Manual de HE Animate (animación de personajes, escritorio)', '2026-12-11', 'manual'],
   ['heimagen', 'Manual de HE Imagen (editor de imágenes con IA, escritorio)', '2026-12-10', 'manual'],
   ['hevideo', 'Manual de HE Video (editor de video y audio, escritorio)', '2026-12-10', 'manual'],
   ['guia-claude', 'Guía «El Arte de Trabajar con Claude»', '2026-12-08', true],
