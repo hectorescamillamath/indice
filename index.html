@@ -243,6 +243,34 @@ const HERRAMIENTAS = [
     etiquetas: ['animación', 'personaje', 'avatar', 'marioneta', 'despiece', 'fotogramas clave', 'poses', 'voz', 'cámara', 'transparencia', 'GIF', 'MP4', 'escritorio']
   },
   {
+    cat: 'crear', ic: '⏺', nombre: 'HE Rec', estado: 'disponible', publico: ['docentes'], escritorio: true,
+    ayuda: 'https://github.com/hectorescamillamath/herec#readme', descarga: 'https://github.com/hectorescamillamath/herec/raw/main/descargas/HE-Rec-0.1.zip',
+    que: 'Grabador de pantalla, cámara y voz para Windows: pantalla completa, una zona o solo la cámara, burbuja de cámara, dibujo sobre la pantalla, pausa y atajos F8, F9 y F10.',
+    usos: ['Grabar videoclases con diapositivas, GeoGebra o Manim', 'Explicar señalando y dibujando sobre la pantalla', 'Videos cortos con tu cámara en una burbuja'],
+    etiquetas: ['grabar', 'pantalla', 'screencast', 'cámara', 'webcam', 'micrófono', 'dibujar', 'pausa', 'MP4', 'Loom', 'Camtasia', 'OBS', 'escritorio']
+  },
+  {
+    cat: 'crear', ic: '📝', nombre: 'HE Transcribe', estado: 'disponible', publico: ['docentes'], escritorio: true,
+    ayuda: 'https://github.com/hectorescamillamath/hetranscribe#readme', descarga: 'https://github.com/hectorescamillamath/hetranscribe/raw/main/descargas/HE-Transcribe-0.1.zip',
+    que: 'Transcripción de audio y video a texto y subtítulos sin internet (Whisper): editor con reproductor, hablantes y exportación a TXT, SRT, VTT, Markdown y CSV.',
+    usos: ['Subtítulos para las videoclases de YouTube', 'Pasar a texto entrevistas o grupos focales de la investigación', 'Notas escritas de una clase grabada'],
+    etiquetas: ['transcribir', 'transcripción', 'subtítulos', 'SRT', 'VTT', 'voz a texto', 'Whisper', 'entrevistas', 'sin internet', 'escritorio']
+  },
+  {
+    cat: 'documentos', ic: '🔁', nombre: 'HE Convertir', estado: 'disponible', publico: ['docentes'], escritorio: true,
+    ayuda: 'https://github.com/hectorescamillamath/heconvertir#readme', descarga: 'https://github.com/hectorescamillamath/heconvertir/raw/main/descargas/HE-Convertir-0.1.zip',
+    que: 'Conversor por lotes para Windows: videos a MP4 livianos o con tamaño máximo, audio a MP3, fotos a JPG o WebP e imágenes a un solo PDF, sin subir nada a internet.',
+    usos: ['Dejar una clase grabada por debajo del límite de Moodle', 'Sacar el audio de un video o normalizar el volumen', 'Reducir fotos del celular o unirlas en un PDF'],
+    etiquetas: ['convertir', 'comprimir', 'video', 'audio', 'imagen', 'MP4', 'MP3', 'JPG', 'WebP', 'GIF', 'PDF', 'Moodle', 'WhatsApp', 'escritorio']
+  },
+  {
+    cat: 'planear', ic: '📚', nombre: 'HE Biblio', estado: 'disponible', publico: ['docentes'], escritorio: true,
+    ayuda: 'https://github.com/hectorescamillamath/hebiblio#readme', descarga: 'https://github.com/hectorescamillamath/hebiblio/raw/main/descargas/HE-Biblio-0.1.zip',
+    que: 'Catálogo de la biblioteca personal para Windows: búsqueda dentro de los libros, temas automáticos, repetidos, orden de carpetas con deshacer, citas APA 7 y notas para Obsidian. Nunca borra un libro.',
+    usos: ['Encontrar en segundos el libro o artículo que necesitas', 'Organizar la biblioteca por temas sin perder archivos', 'Citas APA, BibTeX y RIS para la tesis'],
+    etiquetas: ['biblioteca', 'libros', 'PDF', 'EPUB', 'catálogo', 'buscar', 'APA', 'BibTeX', 'RIS', 'Zotero', 'Obsidian', 'repetidos', 'tesis', 'escritorio']
+  },
+  {
     cat: 'crear', ic: '🎙', nombre: 'Libretos', estado: 'disponible', publico: ['docentes'],
     url: BASE + 'libretos/',
     que: 'Lector de libretos para el celular: abre los libretos (.md) de las videoclases y avanza a medida que los lees en voz alta.',
@@ -342,6 +370,10 @@ const HERRAMIENTAS = [
 const REPOS = [
   ['indice', 'Este portal de herramientas', '2026-12-11', true],
   ['heanimate', 'Manual de HE Animate (animación de personajes, escritorio)', '2026-12-11', 'manual'],
+  ['herec', 'Manual de HE Rec (grabador de pantalla y cámara, escritorio)', '2026-12-11', 'manual'],
+  ['hetranscribe', 'Manual de HE Transcribe (transcripción y subtítulos, escritorio)', '2026-12-11', 'manual'],
+  ['heconvertir', 'Manual de HE Convertir (conversión de video, audio e imágenes, escritorio)', '2026-12-11', 'manual'],
+  ['hebiblio', 'Manual de HE Biblio (catálogo de biblioteca personal, escritorio)', '2026-12-11', 'manual'],
   ['heimagen', 'Manual de HE Imagen (editor de imágenes con IA, escritorio)', '2026-12-10', 'manual'],
   ['hevideo', 'Manual de HE Video (editor de video y audio, escritorio)', '2026-12-10', 'manual'],
   ['guia-claude', 'Guía «El Arte de Trabajar con Claude»', '2026-12-08', true],
