@@ -223,21 +223,21 @@ const HERRAMIENTAS = [
   },
   {
     cat: 'crear', ic: '🎞', nombre: 'HE Video', estado: 'disponible', publico: ['docentes'], escritorio: true,
-    ayuda: 'https://github.com/hectorescamillamath/hevideo#readme',
+    ayuda: 'https://github.com/hectorescamillamath/hevideo#readme', descarga: 'https://github.com/hectorescamillamath/hevideo/raw/main/descargas/HE-Video-0.3.zip',
     que: 'Editor de video y audio para Windows: varias pistas en capas, máscaras, croma (pantalla verde), limpieza de voz y exportación a MP4, MP3, WAV o M4A.',
     usos: ['Editar videoclases y videos de YouTube', 'Poner tu cámara en un recuadro o círculo sobre la clase', 'Quitar ruido y nivelar el volumen de la voz'],
     etiquetas: ['video', 'edición', 'audio', 'pistas', 'máscara', 'croma', 'pantalla verde', 'ruido', 'MP4', 'MP3', 'Shorts', 'FFmpeg', 'escritorio']
   },
   {
     cat: 'crear', ic: '🖼', nombre: 'HE Imagen', estado: 'disponible', publico: ['docentes'], escritorio: true,
-    ayuda: 'https://github.com/hectorescamillamath/heimagen#readme',
+    ayuda: 'https://github.com/hectorescamillamath/heimagen#readme', descarga: 'https://github.com/hectorescamillamath/heimagen/raw/main/descargas/HE-Imagen-0.1.zip',
     que: 'Editor de imágenes para Windows con IA local: quitar fondos, texto y logos con volumen 3D, luz 3D en fotos y fotos con movimiento 3D.',
     usos: ['Miniaturas y portadas para videos', 'Recortar personas u objetos sin fondo', 'Material visual para clases y redes'],
     etiquetas: ['imagen', 'foto', 'quitar fondo', 'IA', 'capas', 'texto 3D', 'relieve', 'luz 3D', 'paralaje', 'PNG', 'JPG', 'WEBP', 'PDF', 'escritorio']
   },
   {
     cat: 'crear', ic: '🤸', nombre: 'HE Animate', estado: 'disponible', publico: ['docentes'], escritorio: true,
-    ayuda: 'https://github.com/hectorescamillamath/heanimate#readme',
+    ayuda: 'https://github.com/hectorescamillamath/heanimate#readme', descarga: 'https://github.com/hectorescamillamath/heanimate/raw/main/descargas/HE-Animate-0.1.zip',
     que: 'Animación de personajes por piezas para Windows: despiece de ilustraciones, fotogramas clave, poses, movimientos automáticos que reaccionan a la voz y cámara.',
     usos: ['Animar a tu personaje o avatar para las videoclases', 'Explicaciones animadas con objetos y textos', 'Exportar con fondo transparente o verde para HE Video y Manim'],
     etiquetas: ['animación', 'personaje', 'avatar', 'marioneta', 'despiece', 'fotogramas clave', 'poses', 'voz', 'cámara', 'transparencia', 'GIF', 'MP4', 'escritorio']
@@ -394,7 +394,7 @@ function tarjeta(h) {
     ${h.atajos && disp ? `<div class="atajos">${h.atajos.map(([t, a]) => `<a href="${/^https?:/.test(a) ? a : h.url + '#' + a}">${esc(t)}</a>`).join('')}</div>` : ''}
     <div class="etiquetas">${h.escritorio ? '<span class="et pc">💻 App de escritorio (Windows)</span>' : ''}${h.publico.map(p => `<span class="et">${p === 'docentes' ? '👩‍🏫 Docentes' : '🎓 Estudiantes'}</span>`).join('')}</div>
     <div class="botones">${!disp ? '<span class="nota">En desarrollo</span>'
-      : h.escritorio ? `<a class="btn" href="${h.ayuda}">📘 Manual de uso</a><span class="nota">Se abre desde el ícono del escritorio</span>`
+      : h.escritorio ? `${h.descarga ? `<a class="btn" href="${h.descarga}">⬇ Descargar para Windows</a>` : ''}<a class="btn sec" href="${h.ayuda}">📘 Manual e instalación</a>`
       : `<a class="btn" href="${h.url}">Abrir</a>${h.ayuda ? `<a class="btn sec" href="${h.ayuda}">📘 Manual</a>` : ''}`}</div>
   </article>`;
 }
