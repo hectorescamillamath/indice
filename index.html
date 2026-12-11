@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Herramientas para docentes — Héctor Escamilla</title>
-<meta name="description" content="Aplicaciones web gratuitas para analizar datos, evaluar, enseñar, crear contenido y gestionar documentos. Funcionan en el navegador, sin registro.">
+<meta name="description" content="Aplicaciones gratuitas para analizar datos, evaluar, enseñar, crear contenido y gestionar documentos: en el navegador o en el computador, sin registro.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%230f3d5e%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22sans-serif%22 font-weight=%22bold%22%3EHE%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -73,6 +73,8 @@ section.cat{padding-top:30px;scroll-margin-top:80px}
 .btn.sec{background:var(--blanco);color:var(--tinta);border-color:var(--borde);font-weight:500}
 .btn.sec:hover{border-color:var(--c);color:var(--c);filter:none}
 .prox .botones .nota{font-size:13px;color:var(--suave)}
+.et.pc{background:#eef4ff;color:#1e3a8a;border-color:#c7d7fb}
+.botones .nota{font-size:12.5px;color:var(--suave);align-self:center}
 .vacio{display:none;text-align:center;color:var(--suave);padding:40px 10px}
 
 /* Ruta sugerida */
@@ -117,8 +119,8 @@ table.dir .vac{color:var(--suave);font-style:italic}
   <div class="contenedor">
     <p class="kicker">Héctor Escamilla · Docente de matemáticas</p>
     <h1>Herramientas digitales para enseñar, evaluar y trabajar mejor</h1>
-    <p>Aplicaciones gratuitas que funcionan directamente en el navegador, organizadas según lo que necesitas hacer.</p>
-    <div class="sellos"><span>🔒 Tus archivos y datos no salen de tu equipo</span><span>✨ Sin registro</span><span>💸 Gratis</span><span>📱 También en el celular</span></div>
+    <p>Aplicaciones gratuitas, en el navegador o en tu computador, organizadas según lo que necesitas hacer.</p>
+    <div class="sellos"><span>🔒 Tus archivos y datos no salen de tu equipo</span><span>✨ Sin registro</span><span>💸 Gratis</span><span>📱 También en el celular</span><span>💻 Apps de escritorio para Windows</span></div>
   </div>
 </header>
 
@@ -159,7 +161,7 @@ table.dir .vac{color:var(--suave);font-style:italic}
 <footer>
   <div class="contenedor col">
     <div><b>Herramientas para docentes</b><br>Creadas por Héctor Escamilla. Código abierto en GitHub.</div>
-    <div>Todas las aplicaciones procesan la información en tu navegador:<br>no se envían datos a servidores externos.</div>
+    <div>Todas las aplicaciones procesan la información en tu navegador o en tu computador:<br>no se envían datos a servidores externos.</div>
   </div>
 </footer>
 
@@ -175,7 +177,7 @@ const CATEGORIAS = [
   { id: 'evaluar',    ic: '📝', verbo: 'Evaluar',    titulo: 'Evaluar el aprendizaje',     para: 'Medir y retroalimentar', intencion: 'Diseñar evaluaciones justas y variadas, calificar con menos esfuerzo y dar seguimiento a cada estudiante.' },
   { id: 'ensenar',    ic: '🧑‍🏫', verbo: 'Enseñar', titulo: 'Enseñar y explicar',         para: 'Hacer visible lo abstracto', intencion: 'Apoyar la explicación en clase con visualizaciones interactivas y dinámicas para el aula.' },
   { id: 'practicar',  ic: '🎮', verbo: 'Practicar',  titulo: 'Practicar jugando',          para: 'Aprender con retos y juegos', intencion: 'Ejercitar el cálculo y los conceptos con juegos, retos de agilidad y material manipulable digital.' },
-  { id: 'crear',      ic: '🎬', verbo: 'Crear',      titulo: 'Crear contenido',            para: 'Producir material propio', intencion: 'Producir videos y recursos de calidad con menos tiempo de preparación.' },
+  { id: 'crear',      ic: '🎬', verbo: 'Crear',      titulo: 'Crear contenido',            para: 'Producir material propio', intencion: 'Producir videos, imágenes y recursos de calidad con menos tiempo de preparación.' },
   { id: 'documentos', ic: '📄', verbo: 'Gestionar',  titulo: 'Gestionar documentos',       para: 'Resolver trámites rápido', intencion: 'Resolver tareas cotidianas con archivos sin pagar suscripciones ni subir documentos a internet.' },
   { id: 'planear',    ic: '🗓', verbo: 'Planear',    titulo: 'Planear y organizar',        para: 'Ordenar el semestre', intencion: 'Organizar el curso y los recursos para no empezar de cero cada semestre.' }
 ];
@@ -218,6 +220,20 @@ const HERRAMIENTAS = [
     que: 'Temporizador, selector aleatorio de estudiantes, armado de grupos y ruleta de preguntas para proyectar en clase.',
     usos: ['Actividades con tiempo', 'Participación equitativa', 'Trabajo en grupos'],
     etiquetas: ['temporizador', 'grupos', 'aleatorio', 'participación', 'clase']
+  },
+  {
+    cat: 'crear', ic: '🎞', nombre: 'HE Video', estado: 'disponible', publico: ['docentes'], escritorio: true,
+    ayuda: 'https://github.com/hectorescamillamath/hevideo#readme',
+    que: 'Editor de video y audio para Windows: varias pistas en capas, máscaras, croma (pantalla verde), limpieza de voz y exportación a MP4, MP3, WAV o M4A.',
+    usos: ['Editar videoclases y videos de YouTube', 'Poner tu cámara en un recuadro o círculo sobre la clase', 'Quitar ruido y nivelar el volumen de la voz'],
+    etiquetas: ['video', 'edición', 'audio', 'pistas', 'máscara', 'croma', 'pantalla verde', 'ruido', 'MP4', 'MP3', 'Shorts', 'FFmpeg', 'escritorio']
+  },
+  {
+    cat: 'crear', ic: '🖼', nombre: 'HE Imagen', estado: 'disponible', publico: ['docentes'], escritorio: true,
+    ayuda: 'https://github.com/hectorescamillamath/heimagen#readme',
+    que: 'Editor de imágenes para Windows con IA local: quitar fondos, texto y logos con volumen 3D, luz 3D en fotos y fotos con movimiento 3D.',
+    usos: ['Miniaturas y portadas para videos', 'Recortar personas u objetos sin fondo', 'Material visual para clases y redes'],
+    etiquetas: ['imagen', 'foto', 'quitar fondo', 'IA', 'capas', 'texto 3D', 'relieve', 'luz 3D', 'paralaje', 'PNG', 'JPG', 'WEBP', 'PDF', 'escritorio']
   },
   {
     cat: 'crear', ic: '🎙', nombre: 'Libretos', estado: 'disponible', publico: ['docentes'],
@@ -314,25 +330,28 @@ const HERRAMIENTAS = [
 
 
 /* ---------- Directorio de todos los repositorios ----------
-   [nombre del repositorio, descripción, fecha de última actualización, ¿tiene sitio web?] */
+   [nombre del repositorio, descripción, fecha de última actualización, enlace]
+   enlace: true = tiene sitio web · 'manual' = el repositorio es el manual de una app de escritorio */
 const REPOS = [
-  ['indice', 'Este portal de herramientas', '2026-11-23', true],
+  ['indice', 'Este portal de herramientas', '2026-12-10', true],
+  ['heimagen', 'Manual de HE Imagen (editor de imágenes con IA, escritorio)', '2026-12-10', 'manual'],
+  ['hevideo', 'Manual de HE Video (editor de video y audio, escritorio)', '2026-12-10', 'manual'],
+  ['guia-claude', 'Guía «El Arte de Trabajar con Claude»', '2026-12-08', true],
   ['pdfs', 'Herramientas PDF (unir, dividir, comprimir, firmar…)', '2026-11-23', true],
   ['PreguntasMoodle', 'Generador de preguntas aleatorias para Moodle', '2026-11-23', true],
   ['statista', 'EstadísticaWeb: análisis estadístico tipo SPSS', '2026-11-21', true],
-  ['guia-claude', 'Guía «El Arte de Trabajar con Claude»', '2026-11-19', true],
   ['libretos', 'Lector de libretos para grabar videoclases', '2026-11-18', true],
   ['balanza1', 'Balanza de dos brazos interactiva', '2026-11-10', true],
   ['Matematicas2026RJC', 'Aula virtual Matemáticas 10° RJC', '2026-10-26', true],
-  ['fraccionesfrutales', 'FrutiFracciones: operaciones con fracciones', '2026-10-09', true],,
+  ['fraccionesfrutales', 'FrutiFracciones: operaciones con fracciones', '2026-10-09', true],
   ['calificaciones2026', 'Portal de Calificaciones 2026', '2026-08-26', true],
   ['ondas', 'ONDA: monitor de señal de audio', '2026-08-24', true],
   ['qqstrigonometrico', '¿Quién quiere ser trigonométrico?', '2026-08-21', true],
-  ['LuciayGabriel', '¡Matemáticas Divertidas! (juego infantil)', '2026-05-31', true],,
+  ['LuciayGabriel', '¡Matemáticas Divertidas! (juego infantil)', '2026-05-31', true],
   ['md3', 'RufinoMathDigital (versión md3)', '2026-03-16', true],
   ['MathDigital3', 'RufinoMathDigital (versión 3)', '2026-03-16', true],
   ['mathdigital2', 'RufinoMathDigital (versión 2)', '2026-02-27', true],
-  ['RufinoMathDigital', 'RufinoMathDigital (versión 1)', '2026-02-19', true],,,,,
+  ['RufinoMathDigital', 'RufinoMathDigital (versión 1)', '2026-02-19', true],
 ];
 const GH = 'https://github.com/hectorescamillamath/';
 const fechaCorta = f => new Date(f + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
@@ -340,8 +359,9 @@ function pintarRepos(q) {
   const filas = REPOS.filter(([n, d]) => !q || norm(n + ' ' + d).includes(q));
   document.getElementById('tablaRepos').innerHTML = filas.map(([n, d, f, sitio]) => {
     const url = BASE + n + '/';
+    const enlace = sitio === 'manual' ? `<a href="${GH + n}#readme">📘 Manual</a>` : sitio ? `<a href="${url}">🌐 Sitio</a>` : '';
     return `<tr><td class="rep">${esc(n)}</td><td class="${sitio ? '' : 'vac'}">${esc(d)}</td><td class="fecha">${fechaCorta(f)}</td>
-      <td class="enl">${sitio ? `<a href="${url}">🌐 Sitio</a>` : ''}<a href="${GH + n}">⌨ Código</a></td></tr>`;
+      <td class="enl">${enlace}<a href="${GH + n}">⌨ Código</a></td></tr>`;
   }).join('') || '<tr><td colspan="4" class="vac">Ningún repositorio coincide con la búsqueda.</td></tr>';
   document.getElementById('directorio').style.display = filas.length || !q ? '' : 'none';
 }
@@ -364,8 +384,10 @@ function tarjeta(h) {
     <p class="que">${esc(h.que)}</p>
     <ul class="usos">${h.usos.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
     ${h.atajos && disp ? `<div class="atajos">${h.atajos.map(([t, a]) => `<a href="${/^https?:/.test(a) ? a : h.url + '#' + a}">${esc(t)}</a>`).join('')}</div>` : ''}
-    <div class="etiquetas">${h.publico.map(p => `<span class="et">${p === 'docentes' ? '👩‍🏫 Docentes' : '🎓 Estudiantes'}</span>`).join('')}</div>
-    <div class="botones">${disp ? `<a class="btn" href="${h.url}">Abrir</a>${h.ayuda ? `<a class="btn sec" href="${h.ayuda}">📘 Manual</a>` : ''}` : '<span class="nota">En desarrollo</span>'}</div>
+    <div class="etiquetas">${h.escritorio ? '<span class="et pc">💻 App de escritorio (Windows)</span>' : ''}${h.publico.map(p => `<span class="et">${p === 'docentes' ? '👩‍🏫 Docentes' : '🎓 Estudiantes'}</span>`).join('')}</div>
+    <div class="botones">${!disp ? '<span class="nota">En desarrollo</span>'
+      : h.escritorio ? `<a class="btn" href="${h.ayuda}">📘 Manual de uso</a><span class="nota">Se abre desde el ícono del escritorio</span>`
+      : `<a class="btn" href="${h.url}">Abrir</a>${h.ayuda ? `<a class="btn sec" href="${h.ayuda}">📘 Manual</a>` : ''}`}</div>
   </article>`;
 }
 
