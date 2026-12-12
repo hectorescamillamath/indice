@@ -454,12 +454,11 @@ document.getElementById('intenciones').innerHTML = CATEGORIAS.map(c => {
 function tarjeta(h) {
   const disp = h.estado === 'disponible';
   const corta = h.que.split(/(?<=[.:])\s/)[0].replace(/[.:]$/, '');
-  const principal = !disp ? null : h.escritorio ? (h.descarga || h.ayuda) : h.url;
+  const principal = !disp ? null : (h.url || h.ayuda);   // siempre el sitio web (la descarga está dentro de cada sitio)
   const nombre = principal ? `<a class="nom" href="${principal}">${esc(h.nombre)}</a>` : `<span class="nom">${esc(h.nombre)}</span>`;
   const enls = !disp ? '<span class="mini">Próximamente</span>'
     : [h.escritorio ? '<span class="mini" title="App de escritorio para Windows">💻</span>' : '',
-       h.escritorio && h.descarga ? `<a href="${h.descarga}">⬇ Descargar</a>` : '',
-       h.ayuda ? `<a href="${h.ayuda}">📘 Manual</a>` : '',
+       h.ayuda && h.ayuda !== principal ? `<a href="${h.ayuda}">📘 Manual</a>` : '',
        ...(h.atajos || []).map(([t, a]) => `<a href="${/^https?:/.test(a) ? a : h.url + '#' + a}">${esc(t)}</a>`)].join('');
   return `<li class="item ${disp ? 'disp' : 'prox'}" style="--c:${color(h.cat)}">
     <span class="ic" aria-hidden="true">${h.ic}</span>${nombre}
