@@ -465,6 +465,14 @@ document.querySelectorAll('#publico .chip').forEach(b => b.onclick = () => {
   pintar();
 });
 pintar();
+
+/* Abrir en una pestaña nueva todo enlace que sale del portal (sitios, manuales, código, descargas).
+   Los enlaces internos (#categoría) siguen en la misma pestaña. */
+document.addEventListener('click', ev => {
+  const a = ev.target.closest('a[href]');
+  if (!a || a.getAttribute('href').startsWith('#')) return;
+  a.target = '_blank'; a.rel = 'noopener';
+}, true);
 </script>
 </body>
 </html>
