@@ -44,11 +44,11 @@ header.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:42
 .chk{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--suave)}
 
 /* Secciones */
-section.cat{padding-top:30px;scroll-margin-top:80px}
-.cat-cab{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
-.cat-ic{width:46px;height:46px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 12%,white);color:var(--c)}
-.cat-cab h2{margin:0;font-size:22px}
-.cat-cab p{margin:2px 0 0;color:var(--suave);max-width:760px}
+section.cat{padding-top:22px;scroll-margin-top:80px}
+.cat-cab{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cat-ic{width:34px;height:34px;font-size:18px!important;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-size:22px;background:color-mix(in srgb,var(--c) 12%,white);color:var(--c)}
+.cat-cab h2{margin:0;font-size:18px}
+.cat-cab p{margin:0;color:var(--suave);font-size:13.5px}
 .rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .tarjeta{background:var(--blanco);border:1px solid var(--borde);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
 .tarjeta.disp{border-left:4px solid var(--c)}
@@ -76,6 +76,31 @@ section.cat{padding-top:30px;scroll-margin-top:80px}
 .et.pc{background:#eef4ff;color:#1e3a8a;border-color:#c7d7fb}
 .botones .nota{font-size:12.5px;color:var(--suave);align-self:center}
 .vacio{display:none;text-align:center;color:var(--suave);padding:40px 10px}
+
+/* Lista compacta de herramientas */
+.lista{background:var(--blanco);border:1px solid var(--borde);border-radius:12px;list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:28px minmax(150px,230px) 1fr auto;align-items:center;gap:10px;padding:7px 12px;border-bottom:1px solid var(--borde);position:relative;border-left:3px solid transparent}
+.item:last-child{border-bottom:0}
+.item:hover,.item:focus-within{background:#faf9f5;border-left-color:var(--c)}
+.item .ic{font-size:18px;text-align:center}
+.item .nom{font-weight:650;font-size:14.5px;text-decoration:none;color:var(--tinta)}
+.item a.nom:hover{color:var(--c);text-decoration:underline}
+.item .corta{color:var(--suave);font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.item .enls{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:12.5px}
+.item .enls a{text-decoration:none;border:1px solid var(--borde);border-radius:6px;padding:1px 7px;background:var(--fondo)}
+.item .enls a:hover{border-color:var(--c);color:var(--c)}
+.item .enls .mini{color:var(--suave)}
+.item.prox{opacity:.65}
+.item.prox .nom{font-weight:500}
+.detalle{display:none;position:absolute;left:52px;top:100%;z-index:20;max-width:560px;background:var(--tinta);color:#fff;border-radius:8px;padding:9px 12px;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.18);pointer-events:none}
+.detalle ul{margin:4px 0 0;padding-left:16px;opacity:.85}
+.item:hover .detalle,.item:focus-within .detalle{display:block}
+@media (max-width:720px){
+  .item{grid-template-columns:24px 1fr;row-gap:2px}
+  .item .corta{grid-column:2;white-space:normal}
+  .item .enls{grid-column:2;flex-wrap:wrap}
+  .detalle{display:none!important}
+}
 
 /* Ruta sugerida */
 .ruta{background:var(--blanco);border:1px solid var(--borde);border-radius:14px;padding:20px;margin-top:40px}
@@ -428,16 +453,20 @@ document.getElementById('intenciones').innerHTML = CATEGORIAS.map(c => {
 
 function tarjeta(h) {
   const disp = h.estado === 'disponible';
-  return `<article class="tarjeta ${disp ? 'disp' : 'prox'}" style="--c:${color(h.cat)}">
-    <div class="fila"><span class="ic" aria-hidden="true">${h.ic}</span><h3>${esc(h.nombre)}</h3><span class="estado ${disp ? 'ok' : 'pr'}">${disp ? 'Disponible' : 'Próximamente'}</span></div>
-    <p class="que">${esc(h.que)}</p>
-    <ul class="usos">${h.usos.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
-    ${h.atajos && disp ? `<div class="atajos">${h.atajos.map(([t, a]) => `<a href="${/^https?:/.test(a) ? a : h.url + '#' + a}">${esc(t)}</a>`).join('')}</div>` : ''}
-    <div class="etiquetas">${h.escritorio ? '<span class="et pc">💻 App de escritorio (Windows)</span>' : ''}${h.publico.map(p => `<span class="et">${p === 'docentes' ? '👩‍🏫 Docentes' : '🎓 Estudiantes'}</span>`).join('')}</div>
-    <div class="botones">${!disp ? '<span class="nota">En desarrollo</span>'
-      : h.escritorio ? `${h.descarga ? `<a class="btn" href="${h.descarga}">⬇ Descargar para Windows</a>` : ''}<a class="btn sec" href="${h.ayuda}">📘 Manual e instalación</a>`
-      : `<a class="btn" href="${h.url}">Abrir</a>${h.ayuda ? `<a class="btn sec" href="${h.ayuda}">📘 Manual</a>` : ''}`}</div>
-  </article>`;
+  const corta = h.que.split(/(?<=[.:])\s/)[0].replace(/[.:]$/, '');
+  const principal = !disp ? null : h.escritorio ? (h.descarga || h.ayuda) : h.url;
+  const nombre = principal ? `<a class="nom" href="${principal}">${esc(h.nombre)}</a>` : `<span class="nom">${esc(h.nombre)}</span>`;
+  const enls = !disp ? '<span class="mini">Próximamente</span>'
+    : [h.escritorio ? '<span class="mini" title="App de escritorio para Windows">💻</span>' : '',
+       h.escritorio && h.descarga ? `<a href="${h.descarga}">⬇ Descargar</a>` : '',
+       h.ayuda ? `<a href="${h.ayuda}">📘 Manual</a>` : '',
+       ...(h.atajos || []).map(([t, a]) => `<a href="${/^https?:/.test(a) ? a : h.url + '#' + a}">${esc(t)}</a>`)].join('');
+  return `<li class="item ${disp ? 'disp' : 'prox'}" style="--c:${color(h.cat)}">
+    <span class="ic" aria-hidden="true">${h.ic}</span>${nombre}
+    <span class="corta">${esc(corta)}</span>
+    <span class="enls">${enls}</span>
+    <div class="detalle" role="tooltip">${esc(h.que)}<ul>${h.usos.map(u => `<li>${esc(u)}</li>`).join('')}</ul></div>
+  </li>`;
 }
 
 function pintar() {
@@ -452,7 +481,7 @@ function pintar() {
       .sort((a, b) => (a.estado === 'disponible' ? 0 : 1) - (b.estado === 'disponible' ? 0 : 1));
     total += hs.length;
     if (!hs.length) return '';
-    return `<section class="cat" id="${c.id}" style="--c:${color(c.id)}"><div class="cat-cab"><span class="cat-ic" aria-hidden="true">${c.ic}</span><div><h2>${esc(c.titulo)}</h2><p>${esc(c.intencion)}</p></div></div><div class="rejilla">${hs.map(tarjeta).join('')}</div></section>`;
+    return `<section class="cat" id="${c.id}" style="--c:${color(c.id)}"><div class="cat-cab"><span class="cat-ic" aria-hidden="true">${c.ic}</span><div><h2>${esc(c.titulo)}</h2><p>${esc(c.intencion)}</p></div></div><ul class="lista">${hs.map(tarjeta).join('')}</ul></section>`;
   }).join('');
   document.getElementById('vacio').style.display = total ? 'none' : 'block';
   pintarRepos(q);
