@@ -198,6 +198,14 @@ const HERRAMIENTAS = [
     etiquetas: ['Moodle', 'XML', 'banco de preguntas', 'opción múltiple', 'numérica', 'LaTeX', 'examen', 'quiz']
   },
   {
+    cat: 'evaluar', ic: '🧠', nombre: 'Perfil Cognitivo', estado: 'disponible', publico: ['docentes', 'estudiantes'],
+    url: BASE + 'iqtest/', ayuda: BASE + 'iqtest/manual.html',
+    que: 'Prueba adaptativa por edad de seis habilidades (abstracto, numérico, verbal, visoespacial, memoria y velocidad) con informe de fortalezas y aspectos a fortalecer. Orientativa, no es un test de CI.',
+    usos: ['Conocer el perfil de habilidades de cada estudiante', 'Planear el trabajo del grupo según su habilidad más débil', 'Construir normas locales por edad con el panel docente'],
+    atajos: [['Panel docente', BASE + 'iqtest/docente.html']],
+    etiquetas: ['razonamiento', 'CI', 'coeficiente intelectual', 'perfil', 'fortalezas', 'debilidades', 'memoria', 'matrices', 'series', 'edad', 'diagnóstico', 'CSV']
+  },
+  {
     cat: 'evaluar', ic: '📒', nombre: 'Libro de calificaciones', estado: 'proximamente', publico: ['docentes'],
     que: 'Notas por cortes con porcentajes, definitivas automáticas y la nota que necesita cada estudiante para aprobar.',
     usos: ['Cierre de cortes', 'Seguimiento de estudiantes en riesgo', 'Estadísticas del grupo'],
@@ -368,7 +376,8 @@ const HERRAMIENTAS = [
    [nombre del repositorio, descripción, fecha de última actualización, enlace]
    enlace: true = tiene sitio web · 'manual' = el repositorio es el manual de una app de escritorio */
 const REPOS = [
-  ['indice', 'Este portal de herramientas', '2026-12-11', true],
+  ['indice', 'Este portal de herramientas', '2026-12-12', true],
+  ['iqtest', 'Perfil Cognitivo: prueba adaptativa por edad de fortalezas y debilidades', '2026-12-12', true],
   ['heanimate', 'Manual de HE Animate (animación de personajes, escritorio)', '2026-12-11', 'manual'],
   ['herec', 'Manual de HE Rec (grabador de pantalla y cámara, escritorio)', '2026-12-11', 'manual'],
   ['hetranscribe', 'Manual de HE Transcribe (transcripción y subtítulos, escritorio)', '2026-12-11', 'manual'],
